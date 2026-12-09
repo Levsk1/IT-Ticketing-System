@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IT Ticket Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>IT თიქეთების დაფა</h1>
+
+  <button id="themeToggle" class="theme-toggle">Dark Mode</button>
+
+  <h2>თიქეთები</h2>
+  
+  <div class="stats">
+    <div>ყველა: <span id="allCount">0</span></div>
+    <div>Open: <span id="openCount">0</span></div>
+    <div>In Progress: <span id="progressCount">0</span></div>
+    <div>Closed: <span id="closedCount">0</span></div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="ძებნა: ლოკაცია, პრობლემა, აღწერა...">
+  </div>
+
+  <div class="filters">
+    <button onclick="setFilter('All')">ყველა</button>
+    <button onclick="setFilter('Open')">Open</button>
+    <button onclick="setFilter('In Progress')">In Progress</button>
+    <button onclick="setFilter('Closed')">Closed</button>
+  </div>
+
+  <div id="ticketList"></div>
+
+  <script src="theme.js"></script>
+  <script src="it.js"></script>
+</body>
+</html>

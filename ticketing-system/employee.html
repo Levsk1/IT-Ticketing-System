@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Ticket System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>თიქეთის შექმნა</h1>
+
+  <button id="themeToggle" class="theme-toggle">Dark Mode</button>
+
+  <!-- CREATE TICKET -->
+
+  <section class="employee-section">
+
+    <h2>ახალი თიქეთი</h2>
+
+    <form id="ticketForm">
+
+      <select id="locationType" required>
+        <option value="">აირჩიეთ: ფილიალი / საწყობი / ოფისი / მონიტორინგი</option>
+        <option value="ფილიალი">ფილიალი</option>
+        <option value="საწყობი">საწყობი</option>
+        <option value="ოფისი">ოფისი</option>
+        <option value="მონიტორინგი">მონიტორინგი</option>
+      </select>
+
+      <select id="locationName" required>
+        <option value="">ლოკაცია</option>
+      </select>
+
+      <select id="title" required>
+        <option value="">აირჩიეთ პრობლემის ტიპი</option>
+        <option value="პრინტერი">პრინტერი</option>
+        <option value="კამერა">კამერა</option>
+        <option value="სალარო">სალარო</option>
+        <option value="ფისკალური აპარატი">ფისკალური აპარატი</option>
+        <option value="თერმული აპარატი">თერმული აპარატი</option>
+        <option value="ტერმინალი">ტერმინალი</option>
+        <option value="ლეპტოპი">ლეპტოპი</option>
+        <option value="სხვა">სხვა</option>
+      </select>
+
+      <textarea
+        id="description"
+        placeholder="აღწერეთ პრობლემა"
+        required
+      ></textarea>
+
+      <button type="submit">თიქეთის შექმნა</button>
+
+    </form>
+
+    <p id="successMessage"></p>
+
+  </section>
+
+  <!-- MY TICKETS -->
+
+  <section class="employee-section">
+
+    <h2>ჩემი თიქეთები</h2>
+
+    <div class="ticket-summary">
+
+      <div class="summary-card">
+        <h3>სულ თიქეთები</h3>
+        <p id="totalTickets">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>ღია</h3>
+        <p id="openTickets">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>მიმდინარე</h3>
+        <p id="progressTickets">0</p>
+      </div>
+
+      <div class="summary-card">
+        <h3>დახურული</h3>
+        <p id="closedTickets">0</p>
+      </div>
+
+    </div>
+
+    <div class="ticket-table-container">
+
+      <table class="employee-ticket-table">
+
+        <thead>
+          <tr>
+            <th>თიქეთის ID</th>
+            <th>ლოკაცია</th>
+            <th>პრობლემა</th>
+            <th>შექმნის თარიღი</th>
+            <th>სტატუსი</th>
+          </tr>
+        </thead>
+
+        <tbody id="myTicketsBody">
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <p id="emptyTicketsMessage">
+      ჯერ თიქეთი არ შეგიქმნიათ.
+    </p>
+
+  </section>
+
+  <script src="theme.js"></script>
+  <script src="data.js"></script>
+  <script src="employee.js"></script>
+
+</body>
+</html>

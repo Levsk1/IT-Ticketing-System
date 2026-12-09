@@ -1,0 +1,789 @@
+
+/* ========================================
+   GENERAL
+======================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  margin: 0;
+  min-height: 100vh;
+  padding: 30px;
+  color: #222;
+  transition: background 0.2s, color 0.2s;
+}
+
+h1,
+h2 {
+  text-align: center;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+form:not(.login-form),
+.home-menu {
+  background: white;
+  padding: 25px;
+  max-width: 450px;
+  margin: 30px auto;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+input,
+textarea,
+select,
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+textarea {
+  min-height: 100px;
+  resize: none;
+}
+
+button {
+  background: rgb(0, 28, 207);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: rgb(0, 20, 150);
+}
+
+#successMessage {
+  text-align: center;
+  font-weight: bold;
+  color: green;
+}
+
+/* ========================================
+   LOGIN PAGE
+======================================== */
+
+.login-page {
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6f8;
+}
+
+.login-header {
+  width: 100%;
+  padding: 22px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  margin-top: 4px;
+  opacity: 0.65;
+}
+
+.login-header .theme-toggle {
+  position: static;
+  width: auto;
+  min-width: 110px;
+  margin: 0;
+  background: white;
+  color: #222;
+  border: 1px solid #ddd;
+}
+
+.login-header .theme-toggle:hover {
+  background: #f1f3f5;
+}
+
+.login-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px 60px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 410px;
+  padding: 38px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.login-title {
+  font-size: 25px;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.login-description {
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.login-form {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.login-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.login-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  background: white;
+  color: #222;
+  font-size: 14px;
+  outline: none;
+  margin: 0 0 22px;
+}
+
+.login-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .login-input {
+  padding-right: 75px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  width: auto;
+  margin: 10px 0 0;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.password-toggle:hover {
+  background: transparent;
+  color: #1d4ed8;
+}
+
+.login-form .login-button {
+  width: 100%;
+  height: 46px;
+  margin-top: 0;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-form .login-button:hover {
+  background: #1d4ed8;
+}
+
+.login-message {
+  font-size: 13px;
+  text-align: center;
+  margin-top: 15px;
+  color: #dc2626;
+  display: none;
+}
+
+.login-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #888;
+}
+
+/* ========================================
+   IT DASHBOARD STATISTICS
+======================================== */
+
+.stats {
+  max-width: 700px;
+  margin: 20px auto;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.stats div {
+  background: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* ========================================
+   SEARCH
+======================================== */
+
+.search-box {
+  max-width: 700px;
+  margin: 20px auto;
+}
+
+.search-box input {
+  width: 100%;
+}
+
+/* ========================================
+   FILTERS
+======================================== */
+
+.filters {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.filters button {
+  width: auto;
+  margin: 5px;
+  padding: 10px 14px;
+}
+
+.filters button:nth-child(1) {
+  background: #555;
+}
+
+.filters button:nth-child(2) {
+  background: red;
+}
+
+.filters button:nth-child(3) {
+  background: #d4a000;
+}
+
+.filters button:nth-child(4) {
+  background: green;
+}
+
+.filters button:hover {
+  opacity: 0.85;
+}
+
+/* ========================================
+   TICKET LIST
+======================================== */
+
+#ticketList {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.ticket {
+  background: white;
+  margin-top: 15px;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ========================================
+   OLD STATUS STYLES
+======================================== */
+
+.status {
+  display: inline-block;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.open {
+  background: #ffe5e5;
+  color: red;
+}
+
+.in-progress {
+  background: #fff3cd;
+  color: #d4a000;
+}
+
+.closed {
+  background: #e5ffe9;
+  color: green;
+}
+
+/* ========================================
+   HOME MENU
+======================================== */
+
+.home-menu a {
+  text-decoration: none;
+}
+
+.home-menu button {
+  margin-bottom: 10px;
+}
+
+/* ========================================
+   DARK MODE BUTTON
+======================================== */
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  width: fit-content;
+  min-width: 110px;
+  padding: 10px 16px;
+  margin: 0;
+  background: #222;
+  z-index: 1000;
+}
+
+/* ========================================
+   EMPLOYEE DASHBOARD
+======================================== */
+
+.employee-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.employee-section h2 {
+  margin-bottom: 20px;
+}
+
+.employee-section form {
+  max-width: 450px;
+}
+
+/* ========================================
+   EMPLOYEE TICKET STATISTICS
+======================================== */
+
+.ticket-summary {
+  max-width: 1100px;
+  margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.summary-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.summary-card h3 {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.summary-card p {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* ========================================
+   EMPLOYEE TICKET TABLE
+======================================== */
+
+.ticket-table-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 20px auto;
+  overflow-x: auto;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+.employee-ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.employee-ticket-table th,
+.employee-ticket-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.employee-ticket-table th {
+  background: #f1f3f5;
+}
+
+.employee-ticket-table tbody tr:hover {
+  background: #f4f6f8;
+}
+
+.employee-ticket-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ========================================
+   EMPLOYEE STATUS BADGES
+======================================== */
+
+.ticket-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.status-open {
+  background: #ffe5e5;
+  color: red;
+}
+
+.status-progress {
+  background: #fff3cd;
+  color: #d4a000;
+}
+
+.status-closed {
+  background: #e5ffe9;
+  color: green;
+}
+
+.status-unknown {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+/* ========================================
+   EMPTY TICKETS MESSAGE
+======================================== */
+
+#emptyTicketsMessage {
+  text-align: center;
+  margin: 25px auto;
+  color: #888;
+}
+
+/* ========================================
+   DARK MODE - GENERAL
+======================================== */
+
+body.dark,
+body.dark-mode {
+  background: #111827;
+  color: #f9fafb;
+}
+
+body.dark form:not(.login-form),
+body.dark .home-menu,
+body.dark .ticket,
+body.dark .stats div,
+body.dark .summary-card,
+body.dark .ticket-table-container,
+body.dark-mode form:not(.login-form),
+body.dark-mode .home-menu,
+body.dark-mode .ticket,
+body.dark-mode .stats div,
+body.dark-mode .summary-card,
+body.dark-mode .ticket-table-container {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+body.dark input,
+body.dark textarea,
+body.dark select,
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+body.dark h1,
+body.dark h2,
+body.dark-mode h1,
+body.dark-mode h2 {
+  color: #f9fafb;
+}
+
+/* ========================================
+   DARK MODE BUTTONS
+======================================== */
+
+body.dark button:not(.password-toggle),
+body.dark-mode button:not(.password-toggle) {
+  background: #374151;
+}
+
+body.dark button:not(.password-toggle):hover,
+body.dark-mode button:not(.password-toggle):hover {
+  background: #4b5563;
+}
+
+/* ========================================
+   DARK MODE LOGIN
+======================================== */
+
+body.dark .login-card,
+body.dark-mode .login-card {
+  background: #1f2937;
+  border-color: #374151;
+  color: #f9fafb;
+}
+
+body.dark .login-description,
+body.dark-mode .login-description {
+  color: #9ca3af;
+}
+
+body.dark .login-input,
+body.dark-mode .login-input {
+  background: #111827;
+  color: #f9fafb;
+  border-color: #4b5563;
+}
+
+body.dark .login-input::placeholder,
+body.dark-mode .login-input::placeholder {
+  color: #9ca3af;
+}
+
+body.dark .login-header .theme-toggle,
+body.dark-mode .login-header .theme-toggle {
+  background: #374151;
+  color: white;
+  border-color: #4b5563;
+}
+
+body.dark .login-footer,
+body.dark-mode .login-footer {
+  color: #9ca3af;
+}
+
+/* ========================================
+   DARK MODE FILTERS
+======================================== */
+
+body.dark .filters button:nth-child(1),
+body.dark-mode .filters button:nth-child(1) {
+  background: #555;
+}
+
+body.dark .filters button:nth-child(2),
+body.dark-mode .filters button:nth-child(2) {
+  background: red;
+}
+
+body.dark .filters button:nth-child(3),
+body.dark-mode .filters button:nth-child(3) {
+  background: #d4a000;
+}
+
+body.dark .filters button:nth-child(4),
+body.dark-mode .filters button:nth-child(4) {
+  background: green;
+}
+
+/* ========================================
+   DARK MODE OLD STATUS
+======================================== */
+
+body.dark .open,
+body.dark-mode .open {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+body.dark .in-progress,
+body.dark-mode .in-progress {
+  background: #78350f;
+  color: #fde68a;
+}
+
+body.dark .closed,
+body.dark-mode .closed {
+  background: #064e3b;
+  color: #bbf7d0;
+}
+
+/* ========================================
+   DARK MODE EMPLOYEE DASHBOARD
+======================================== */
+
+body.dark .employee-ticket-table th,
+body.dark-mode .employee-ticket-table th {
+  background: #374151;
+  color: #f9fafb;
+}
+
+body.dark .employee-ticket-table td,
+body.dark-mode .employee-ticket-table td {
+  border-color: #4b5563;
+}
+
+body.dark .employee-ticket-table tbody tr:hover,
+body.dark-mode .employee-ticket-table tbody tr:hover {
+  background: #374151;
+}
+
+body.dark .status-open,
+body.dark-mode .status-open {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+body.dark .status-progress,
+body.dark-mode .status-progress {
+  background: #78350f;
+  color: #fde68a;
+}
+
+body.dark .status-closed,
+body.dark-mode .status-closed {
+  background: #064e3b;
+  color: #bbf7d0;
+}
+
+body.dark .status-unknown,
+body.dark-mode .status-unknown {
+  background: #374151;
+  color: #e5e7eb;
+}
+
+body.dark #emptyTicketsMessage,
+body.dark-mode #emptyTicketsMessage {
+  color: #9ca3af;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 700px) {
+
+  body:not(.login-page) {
+    padding: 15px;
+  }
+
+  .employee-section {
+    width: 100%;
+  }
+
+  .ticket-summary {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 15px 8px;
+  }
+
+  .summary-card h3 {
+    font-size: 13px;
+  }
+
+  .summary-card p {
+    font-size: 24px;
+  }
+
+  .employee-ticket-table th,
+  .employee-ticket-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .theme-toggle {
+    right: 15px;
+    top: 15px;
+  }
+
+  .login-header {
+    padding: 18px;
+  }
+
+  .login-header .theme-toggle {
+    position: static;
+    min-width: auto;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .login-main {
+    padding: 30px 15px;
+  }
+}
